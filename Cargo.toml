@@ -1,0 +1,13 @@
+[package]
+name = "props-tui"
+version = "0.1.0"
+edition = "2024"
+
+[lints.rust]
+non_snake_case = "allow"
+
+[dependencies]
+reqwest = { version = "0.13.4", features = ["json"]}
+routes = "0.1.0"
+serde = { version = "1.0.229", features = ["derive"] }
+tokio = { version = "1.53.1", features = ["full"] }
