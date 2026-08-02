@@ -1,6 +1,6 @@
 use serde::Deserialize;
 
-const CD_URL: &str = "https://dadosabertos.camara.leg.br/api/v2";
+pub const CD_URL: &str = "https://dadosabertos.camara.leg.br/api/v2";
 
 #[derive(Deserialize, Debug)]
 pub struct ErrorResponse {

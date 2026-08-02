@@ -1,8 +1,7 @@
-use padrao::*;
+use crate::routes::padrao::*;
 use reqwest::Error;
 use serde::Deserialize;
 use std::fmt;
-use utils::padrao::*
 
 #[derive(Deserialize, Debug)]
 pub struct Gabinete {
@@ -85,18 +84,18 @@ impl std::fmt::Display for DeputadoById {
     }
 }
 
-pub async fn get_deputados() -> Result<padrao::ResponseArray<Deputado>, Error> {
+pub async fn get_deputados() -> Result<ResponseArray<Deputado>, Error> {
     let url = format!("{}/{}", CD_URL, "deputados");
     let resp = reqwest::get(url).await?;
-    let deputados: padrao::ResponseArray<Deputado> = resp.json::<ResponseArray<Deputado>>().await?;
+    let deputados: ResponseArray<Deputado> = resp.json::<ResponseArray<Deputado>>().await?;
 
     Ok(deputados)
 }
 
-pub async fn get_deputado_by_id(id: u32) -> Result<padrao::ResponseObject<DeputadoById>, Error> {
+pub async fn get_deputado_by_id(id: u32) -> Result<ResponseObject<DeputadoById>, Error> {
     let url = format!("{}/deputados/{}", CD_URL, id);
     let resp = reqwest::get(url).await?;
-    let deputado: padrao::ResponseObject<DeputadoById> =
-        resp.json::<padrao::ResponseObject<DeputadoById>>().await?;
+    let deputado: ResponseObject<DeputadoById> =
+        resp.json::<ResponseObject<DeputadoById>>().await?;
     Ok(deputado)
 }
