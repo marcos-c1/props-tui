@@ -7,6 +7,9 @@ edition = "2024"
 non_snake_case = "allow"
 
 [dependencies]
+color-eyre = "0.6.5"
+crossterm = "0.29.0"
+ratatui = "0.30.2"
 reqwest = { version = "0.13.4", features = ["json"]}
 routes = "0.1.0"
 serde = { version = "1.0.229", features = ["derive"] }
