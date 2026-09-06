@@ -4,27 +4,29 @@ use serde::Deserialize;
 use std::fmt;
 
 #[derive(Deserialize, Debug)]
+#[serde(rename_all = "camelCase")]
 pub struct DespesasByDeputado {
     ano: u32,
     mes: u32,
-    tipoDespesa: String,
-    codDocumento: String,
-    tipoDocumento: String,
-    codTipoDocumento: u32,
-    dataDocumento: String,
-    numDocumento: String,
-    valorDocumento: f64,
-    urlDocumento: String,
-    nomeFornecedor: String,
-    cnpjCpfFornecedor: String,
-    valorLiquido: f64,
-    valorGlosa: f64,
-    numRessarcimento: Option<String>,
-    codLote: u32,
+    tipo_despesa: String,
+    cod_documento: String,
+    tipo_documento: String,
+    cod_tipo_documento: u32,
+    data_documento: String,
+    num_documento: String,
+    valor_documento: f64,
+    url_documento: String,
+    nome_fornecedor: String,
+    cnpj_cpf_fornecedor: String,
+    valor_liquido: f64,
+    valor_glosa: f64,
+    num_ressarcimento: Option<String>,
+    cod_lote: u32,
     parcela: u32,
 }
 
 #[derive(Deserialize, Debug)]
+#[serde(rename_all = "camelCase")]
 pub struct Gabinete {
     nome: String,
     predio: String,
@@ -35,51 +37,54 @@ pub struct Gabinete {
 }
 
 #[derive(Deserialize, Debug)]
+#[serde(rename_all = "camelCase")]
 pub struct SituacaoEleitoral {
     id: u32,
     uri: String,
     nome: String,
-    siglaPartido: String,
-    uriPartido: Option<String>,
-    siglaUf: String,
-    idLegislatura: u32,
-    urlFoto: String,
+    sigla_partido: String,
+    uri_partido: Option<String>,
+    sigla_uf: String,
+    id_legislatura: u32,
+    url_foto: String,
     email: Option<String>,
     data: String,
-    nomeEleitoral: String,
+    nome_eleitoral: String,
     gabinete: Gabinete,
     situacao: String,
-    condicaoEleitoral: String,
-    descricaoStatus: Option<String>,
+    condicao_eleitoral: String,
+    descricao_status: Option<String>,
 }
 
 #[derive(Deserialize, Debug)]
+#[serde(rename_all = "camelCase")]
 pub struct DeputadoById {
     id: u32,
     uri: String,
-    nomeCivil: String,
-    ultimoStatus: SituacaoEleitoral,
+    nome_civil: String,
+    ultimo_status: SituacaoEleitoral,
     cpf: String,
     sexo: char,
-    urlWebsite: Option<String>,
-    redeSocial: Option<Vec<String>>,
-    dataNascimento: String,
-    dataFalescimento: Option<String>,
-    ufNascimento: String,
-    municipioNascimento: String,
+    url_website: Option<String>,
+    rede_social: Option<Vec<String>>,
+    data_nascimento: String,
+    data_falescimento: Option<String>,
+    uf_nascimento: String,
+    municipio_nascimento: String,
     escolaridade: String,
 }
 
 #[derive(Deserialize, Debug)]
+#[serde(rename_all = "camelCase")]
 pub struct Deputado {
     id: u32,
     uri: String,
     nome: String,
-    siglaPartido: String,
-    uriPartido: Option<String>,
-    siglaUf: String,
-    idLegislatura: u32,
-    urlFoto: String,
+    sigla_partido: String,
+    uri_partido: Option<String>,
+    sigla_uf: String,
+    id_legislatura: u32,
+    url_foto: String,
     email: Option<String>,
 }
 
@@ -89,7 +94,7 @@ impl std::fmt::Display for Deputado {
         write!(
             f,
             "Deputado: {} (Partido: {})",
-            self.nome, self.siglaPartido
+            self.nome, self.sigla_partido
         )
     }
 }
@@ -100,7 +105,7 @@ impl std::fmt::Display for DeputadoById {
         write!(
             f,
             "Deputado: {} (Partido: {})",
-            self.nomeCivil, self.ultimoStatus.siglaPartido
+            self.nome_civil, self.ultimo_status.sigla_partido
         )
     }
 }
@@ -111,13 +116,13 @@ impl std::fmt::Display for DespesasByDeputado {
         write!(
             f,
             "Despesa: {}\nTipo Documento: {}\nData: {}/{}\nValor: {}\nFornecedor: {}\nCPF ou CNPJ do Fornecedor: {}\nQtd. de parcelas: {}",
-            self.tipoDespesa,
-            self.tipoDocumento,
+            self.tipo_despesa,
+            self.tipo_documento,
             self.mes,
             self.ano,
-            self.valorLiquido,
-            self.nomeFornecedor,
-            self.cnpjCpfFornecedor,
+            self.valor_liquido,
+            self.nome_fornecedor,
+            self.cnpj_cpf_fornecedor,
             self.parcela
         )
     }
@@ -147,4 +152,16 @@ pub async fn get_despesas_by_deputado(
     let despesas: ResponseArray<DespesasByDeputado> =
         resp.json::<ResponseArray<DespesasByDeputado>>().await?;
     Ok(despesas)
+}
+
+#[tokio::test]
+async fn test_deputado() {
+    let deputado = get_deputado_by_id(204379).await.unwrap();
+    assert_eq!(deputado.dados.nome_civil, "ACÁCIO DA SILVA FAVACHO NETO");
+}
+
+#[tokio::test]
+async fn test_deputados() {
+    let deputado = get_deputados().await.unwrap();
+    assert!(deputado.dados.len() > 0);
 }

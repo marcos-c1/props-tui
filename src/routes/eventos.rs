@@ -44,7 +44,6 @@ pub struct Evento {
 
 impl std::fmt::Display for Evento {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        // Write the desired output directly to the Formatter 'f'
         write!(
             f,
             "Evento: {}\nTipo: {}\nSituação: {}\nData: {}",
@@ -55,7 +54,6 @@ impl std::fmt::Display for Evento {
 
 impl std::fmt::Display for EventoById {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        // Write the desired output directly to the Formatter 'f'
         write!(
             f,
             "Evento: {}\nTipo: {}\nSituação: {}\nData: {}",
