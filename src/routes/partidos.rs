@@ -5,38 +5,41 @@ use serde::Deserialize;
 use std::fmt;
 
 #[derive(Deserialize, Debug)]
+#[serde(rename_all = "camelCase")]
 pub struct LiderPartido {
-    uri: String,
-    nome: String,
-    siglaPartido: String,
-    uriPartido: String,
-    uf: String,
-    idLegislatura: u32,
-    urlFoto: Option<String>,
+    uri: Option<String>,
+    nome: Option<String>,
+    sigla_partido: Option<String>,
+    uri_partido: Option<String>,
+    uf: Option<String>,
+    id_legislatura: Option<u32>,
+    url_foto: Option<String>,
 }
 
 #[derive(Deserialize, Debug)]
+#[serde(rename_all = "camelCase")]
 pub struct StatusPartido {
-    data: String,
-    idLegislatura: String,
-    situacao: String,
-    totalPosse: String,
-    totalMembros: String,
-    uriMembros: String,
+    data: Option<String>,
+    id_legislatura: Option<String>,
+    situacao: Option<String>,
+    total_posse: Option<String>,
+    total_membros: Option<String>,
+    uri_membros: Option<String>,
     lider: LiderPartido,
 }
 
 #[derive(Deserialize, Debug)]
+#[serde(rename_all = "camelCase")]
 pub struct PartidoById {
     id: u32,
     sigla: String,
     nome: String,
     uri: String,
     status: StatusPartido,
-    numeroEleitoral: Option<u32>,
-    urlLogo: Option<String>,
-    urlWebsite: Option<String>,
-    urlFacebook: Option<String>,
+    numero_eleitoral: Option<u32>,
+    url_logo: Option<String>,
+    url_website: Option<String>,
+    url_facebook: Option<String>,
 }
 
 #[derive(Deserialize, Debug)]
@@ -74,4 +77,16 @@ pub async fn get_partido_by_id(id: u32) -> Result<ResponseObject<PartidoById>, E
     let resp = reqwest::get(url).await?;
     let partido: ResponseObject<PartidoById> = resp.json::<ResponseObject<PartidoById>>().await?;
     Ok(partido)
+}
+
+#[tokio::test]
+async fn test_partido() {
+    let partido = get_partido_by_id(37902).await.unwrap();
+    assert_eq!(partido.dados.nome, "Democracia Cristã");
+}
+
+#[tokio::test]
+async fn test_partidos() {
+    let partidos = get_partidos().await.unwrap();
+    assert!(partidos.dados.len() > 0);
 }

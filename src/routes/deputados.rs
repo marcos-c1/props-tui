@@ -161,7 +161,13 @@ async fn test_deputado() {
 }
 
 #[tokio::test]
+async fn test_despesas_by_deputado() {
+    let deputado = get_despesas_by_deputado(204379).await.unwrap();
+    assert!(deputado.dados.is_empty());
+}
+
+#[tokio::test]
 async fn test_deputados() {
-    let deputado = get_deputados().await.unwrap();
-    assert!(deputado.dados.len() > 0);
+    let deputados = get_deputados().await.unwrap();
+    assert!(deputados.dados.len() > 0);
 }
