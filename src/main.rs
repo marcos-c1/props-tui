@@ -1,6 +1,7 @@
 #![allow(unused)]
 use std::fmt::Alignment;
 
+use crate::db::db::Db;
 use ratatui::{
     layout::{Constraint, Layout},
     style::{Color, Modifier, Style},
@@ -13,6 +14,8 @@ use routes::orgaos::*;
 use routes::partidos::*;
 use routes::proposicoes::*;
 use tui::app::App;
+
+mod db;
 mod routes;
 mod tui;
 
@@ -73,12 +76,7 @@ fn render_props(frame: &mut Frame, app: &mut App) {
 
 #[tokio::main]
 async fn main() {
-    // let despesasbydep = get_despesas_by_deputado(204379).await.unwrap();
-
-    // }
-    // for desp in &despesasbydep.dados {
-    //     println!("{}\n", desp);
-    // }
-    let app: &mut App = &mut App::new();
-    _ = show_tui(app);
+    // let app: &mut App = &mut App::new();
+    // _ = show_tui(app);
+    let db: &mut Db = &mut Db::new();
 }
